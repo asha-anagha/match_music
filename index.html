@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Match Music</title>
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js"></script>
+
+  <style>
+    body { font-family: 'Arial', sans-serif; margin:0; padding:0; background:#f4f9f9; color:#333; }
+    header {
+      background:#8ad5d5; color:white; padding:20px; text-align:center;
+      position:relative; box-shadow:0 4px 8px rgba(0,0,0,0.1);
+    }
+    .logo-profile { position:absolute; top:15px; left:20px; }
+    .logo { width:50px; }
+    .profile-button { position:absolute; top:15px; right:20px; }
+    .profile-icon { width:40px; border-radius:50%; }
+    h1 { margin:0; font-size:2.5em; text-shadow:2px 2px #8ad5d5; }
+    nav ul { list-style:none; padding:0; margin:20px 0 0; display:flex; justify-content:center; }
+    nav ul li { margin:0 15px; }
+    nav ul li a { color:white; text-decoration:none; font-size:1.2em; font-weight:bold; }
+    nav ul li a:hover { color:#ffeb3b; }
+    section { padding:60px 20px; text-align:center; }
+    #face-recognition { background:#f1f8e9; }
+    #camera-section { display:none; margin-top:20px; }
+    video { border:1px solid #ccc; border-radius:10px; margin-top:10px; }
+    button {
+      background:#8ad5d5; color:white; border:none; padding:15px 30px; font-size:1.2em;
+      border-radius:5px; cursor:pointer; margin-top:10px; transition:background 0.3s;
+    }
+    button:hover { background:#5ccccc; }
+    #chatbot-responses {
+      margin-top:30px; background:#fff; padding:20px; border-radius:10px;
+      box-shadow:0 4px 8px rgba(0,0,0,0.1); max-width:600px; margin-left:auto; margin-right:auto;
+    }
+    #responseList li {
+      list-style:none; padding:10px; border-bottom:1px solid #ddd; text-align:left;
+    }
+    #responseList li.user-input { font-weight:bold; color:#006064; }
+    footer { background:#8ad5d5; color:white; text-align:center; padding:15px 0; margin-top:50px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="profile-button">
+      <a href="profile.html"><img src="images/profile-icon.png" class="profile-icon"></a>
+    </div>
+    <div class="logo-profile">
+      <img src="images/logo.png" class="logo">
+    </div>
+    <h1>Song Recommendation System</h1>
+    <nav>
+      <ul>
+        <li><a href="#face-recognition">Face Recognition</a></li>
+        <li><a href="#chat">Chat</a></li>
+        <li><a href="playlist.html">Playlist</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Face Recognition -->
+  <section id="face-recognition">
+    <h2>Face Recognition</h2>
+    <p>Click the button below to detect your mood and get a song recommendation!</p>
+    <button id="start-camera">Start Camera</button>
+    <div id="camera-section">
+      <video id="video" width="640" height="480" autoplay muted></video>
+    </div>
+  </section>
+
+  <!-- Chatbot -->
+  <section id="chat">
+    <h2>Chat with the Music Bot</h2>
+    <input type="text" id="userInput" placeholder="Type your mood here..." />
+    <button onclick="sendMessage()">Send</button>
+    <div id="chatbot-responses">
+      <ul id="responseList"></ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2024 Match Music. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const video = document.getElementById('video');
+    const cameraSection = document.getElementById('camera-section');
+    const startCameraBtn = document.getElementById('start-camera');
+    const MODEL_URL = "https://cdn.jsdelivr.net/npm/face-api.js/models";
+
+    let modelsReady = false;
+
+    // ✅ Load models
+    async function loadModels() {
+      console.log("Loading models...");
+      await faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL);
+      await faceapi.nets.faceExpressionNet.loadFromUri(MODEL_URL);
+      modelsReady = true;
+      console.log("✅ Models loaded");
+    }
+    loadModels();
+
+    startCameraBtn.addEventListener('click', async () => {
+      if (!modelsReady) {
+        alert("Please wait, AI models are still loading...");
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+        cameraSection.style.display = 'block';
+
+        video.addEventListener('playing', () => {
+          console.log("🎥 Camera playing, detecting in 3s...");
+          setTimeout(detectEmotion, 3000);
+        }, { once: true });
+
+      } catch (err) {
+        alert("Camera error: " + err.message);
+        console.error(err);
+      }
+    });
+
+    async function detectEmotion() {
+      console.log("🔍 Detecting...");
+      const options = new faceapi.TinyFaceDetectorOptions({ scoreThreshold: 0.3 });
+
+      const detection = await faceapi
+        .detectSingleFace(video, options)
+        .withFaceExpressions();
+
+      if (!detection) {
+        alert("❌ No face detected. Try again.");
+        return;
+      }
+
+      const [emotion, confidence] = Object.entries(detection.expressions)
+        .sort((a, b) => b[1] - a[1])[0];
+
+      alert(`Detected Emotion: ${emotion}`);
+      redirectByEmotion(emotion);
+    }
+
+    // ✅ Map to 4 moods
+    function redirectByEmotion(emotion) {
+      if (emotion === 'happy') window.location.href = 'happy.html';
+      else if (emotion === 'sad') window.location.href = 'sad.html';
+      else if (emotion === 'angry') window.location.href = 'party.html';
+      else if (emotion === 'surprised') window.location.href = 'romantic.html';
+      else window.location.href = 'playlist.html';
+    }
+
+    // ✅ Chatbot logic
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      const msg = input.value.trim().toLowerCase();
+      if (!msg) return;
+
+      const list = document.getElementById('responseList');
+      const userLi = document.createElement('li');
+      userLi.textContent = "You: " + msg;
+      userLi.classList.add('user-input');
+      list.appendChild(userLi);
+
+      let mood = null;
+      if (msg.includes("happy")) mood = 'happy';
+      else if (msg.includes("sad")) mood = 'sad';
+      else if (msg.includes("party")) mood = 'party';
+      else if (msg.includes("romantic") || msg.includes("love")) mood = 'romantic';
+
+      const botLi = document.createElement('li');
+      if (mood) {
+        botLi.textContent = "Bot: You seem " + mood + ". Redirecting...";
+        list.appendChild(botLi);
+        setTimeout(() => redirectByMood(mood), 1500);
+      } else {
+        botLi.textContent = "Bot: Please say happy, sad, party or romantic.";
+        list.appendChild(botLi);
+      }
+      input.value = '';
+    }
+
+    function redirectByMood(mood) {
+      if (mood === 'happy') window.location.href = 'happy.html';
+      else if (mood === 'sad') window.location.href = 'sad.html';
+      else if (mood === 'party') window.location.href = 'party.html';
+      else if (mood === 'romantic') window.location.href = 'romantic.html';
+    }
+  </script>
+</body>
+</html>

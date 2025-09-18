@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Playlist</title>
+  <style>
+    /* General Styles */
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    /* Header Styles */
+    header {
+      background-color: #8ad5d5;
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+      position: relative;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    header nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+    }
+
+    header nav ul li {
+      display: inline-block;
+      margin-right: 20px;
+    }
+
+    header nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    header nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    /* Profile Button */
+    .profile-button {
+      position: absolute;
+      left: 20px;
+      top: 15px;
+    }
+
+    .profile-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+
+    /* Logo Styles */
+    .logo-profile {
+      position: absolute;
+      right: 20px;
+      top: 15px;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+    }
+
+    /* Playlist Section Styles */
+    #your-playlist {
+      padding: 50px 0;
+      text-align: center;
+      background-color: #fff;
+    }
+
+    .playlist-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .playlist-box {
+      background-color: #8ad5d5;
+      border: 2px solid #161616;
+      border-radius: 10px;
+      width: 200px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #fdfbfb;
+      transition: transform 0.3s, background-color 0.3s;
+      text-decoration: none;
+    }
+
+    .playlist-box:hover {
+      transform: translateY(-5px);
+      background-color: #e0e0e0;
+      color: #333;
+    }
+
+    /* Footer Styles */
+    footer {
+      background-color: #8ad5d5;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 50px;
+    }
+
+    footer p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="profile-button">
+      <a href="profile.html">
+        <img src="images/profile-icon.png" alt="Profile Icon" class="profile-icon" />
+      </a>
+    </div>
+    <div class="logo-profile">
+      <img src="images/logo.png" alt="Logo" class="logo" />
+    </div>
+    <h1>Your Playlist</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#playlist">Playlists</a></li>
+        <li><a href="index.html#chat">Chat</a></li>
+        <li><a href="index.html#features">Features</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="profile.html">Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="your-playlist">
+    <div class="playlist-container">
+      <a href="happy.html" class="playlist-box">Happy</a>
+      <a href="sad.html" class="playlist-box">Sad</a>
+      <a href="romantic.html" class="playlist-box">Romantic</a>
+      <a href="party.html" class="playlist-box">Party</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2024 Song Recommendation Using Chatbots. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
